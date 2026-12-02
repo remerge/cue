@@ -19,7 +19,7 @@ var log = cue.NewLogger("example")
 
 // This example shows quite a few of the cue features: logging to a file that
 // reopens on SIGHUP (for log rotation), logging colored output to stdout,
-// logging to syslog, and reporting errors to Honeybadger.
+// logging to syslog, and reporting errors to Rollbar.
 func Example_features() {
 	// defer cue.Close before log.Recover so that Close flushes any events
 	// triggers by panic recovery
@@ -48,11 +48,11 @@ func ConfigureLogging() {
 		Formatter: format.JSONMessage,
 	}.New())
 
-	// Report errors asynchronously to Honeybadger.  If HONEYBADGER_KEY is
-	// unset, Honeybadger.New will return nil and cue.CollectAsync will
+	// Report errors asynchronously to Rollbar.  If ROLLBAR_TOKEN is
+	// unset, Rollbar.New will return nil and cue.CollectAsync will
 	// ignore it.  This works great for development.
-	cue.CollectAsync(cue.ERROR, 10000, hosted.Honeybadger{
-		Key:         os.Getenv("HONEYBADGER_KEY"),
+	cue.CollectAsync(cue.ERROR, 10000, hosted.Rollbar{
+		Token:       os.Getenv("ROLLBAR_TOKEN"),
 		Environment: os.Getenv("APP_ENV"),
 	}.New())
 	cue.SetFrames(1, 32)

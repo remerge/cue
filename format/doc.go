@@ -21,14 +21,14 @@
 /*
 Package format implements event formatting.
 
-Default Formatters
+# Default Formatters
 
 The HumanMessage and HumanReadable formats are used as default formatters for
 most of the cue/collector and cue/hosted implementations.  These are a good
 place to start, both for selecting a formatter, and for understanding how to
 implement custom formats.
 
-Custom Formatting
+# Custom Formatting
 
 While the Formatter interface is easy to implement, it's simpler to assemble a
 format using the existing formatting functions as building blocks.  The Join
@@ -36,7 +36,7 @@ and Formatf functions are particularly useful in this regard.  Both assemble
 a new Formatter based on input formatters.  See the predefined formats for
 examples.
 
-Buffers
+# Buffers
 
 All formatters append to a Buffer.  The interface is similar to a bytes.Buffer,
 but with a simpler API.  See the Buffer type documentation for details.

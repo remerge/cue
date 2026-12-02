@@ -1,0 +1,9 @@
+---
+self-hosted-runner:
+  labels:
+    - blacksmith-*
+    - generic
+    - self-hosted
+    - nomad
+    - docker
+    - default

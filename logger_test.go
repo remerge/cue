@@ -659,7 +659,7 @@ func TestCollectAsync(t *testing.T) {
 
 	log := NewLogger("test")
 	for i := 0; i < 100; i++ {
-		log.Debugf("message %i")
+		log.Debugf("message %d", i)
 	}
 	captured := c.Captured()
 	if len(captured) != 0 {

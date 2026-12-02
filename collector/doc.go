@@ -21,19 +21,19 @@
 /*
 Package collector implements event collection.
 
-Implementations
+# Implementations
 
 This package provides event collection to file, syslog, web servers, and
 network sockets.
 
-Nil Instances
+# Nil Instances
 
 Collector implementations emit a WARN log event and return a nil collector
 instance if required parameters are missing.  The cue.Collect and
 cue.CollectAsync functions treat nil collectors as a no-op, so this is
 perfectly safe.
 
-Implementing Custom Collectors
+# Implementing Custom Collectors
 
 Implementing a new cue.Collector is easy.  The Collect method is the only
 method in the interface, and cue ensures the method is only called by a
@@ -41,7 +41,7 @@ single goroutine.  No additional synchronization is required.  If the
 the collector implements the io.Closer interface, it's Close method will be
 called when terminated.  See the implementations in this package for examples.
 
-Collector Failures and Degradation
+# Collector Failures and Degradation
 
 Where possible, collector implementations attempt to recover from errors.
 The File collector attempts closing and re-opening its file handle, and the

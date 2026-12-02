@@ -32,6 +32,10 @@ const maxPanicDepth = 8
 
 var _, _, _, canDetect = runtime.Caller(0)
 
+// doPanic must not be inlined: ourPanic finds it by name on the stack, and an
+// inlined call leaves no frame of its own, so Recover would log the panic twice.
+//
+//go:noinline
 func doPanic(cause interface{}) {
 	panic(cause)
 }
