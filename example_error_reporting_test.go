@@ -14,15 +14,15 @@ import (
 
 // This example shows how to use error reporting services.
 func Example_errorReporting() {
-	// Here we're assuming the Honeybadger API key is stored via environment
+	// Here we're assuming the Rollbar token is stored via environment
 	// variable, as well as an APP_ENV variable specifying "test", "production", etc.
-	cue.CollectAsync(cue.ERROR, 10000, hosted.Honeybadger{
-		Key:         os.Getenv("HONEYBADGER_KEY"),
+	cue.CollectAsync(cue.ERROR, 10000, hosted.Rollbar{
+		Token:       os.Getenv("ROLLBAR_TOKEN"),
 		Environment: os.Getenv("APP_ENV"),
 	}.New())
 
 	// We want to collect more stack frames for error and panic events so that
-	// our Honeybadger incidents show us enough stack trace to troubleshoot.
+	// our Rollbar items show us enough stack trace to troubleshoot.
 	cue.SetFrames(1, 32)
 
 	// We use Close to flush the asynchronous buffer.  This way we won't
@@ -30,7 +30,7 @@ func Example_errorReporting() {
 	// is terminating.
 	defer cue.Close(5 * time.Second)
 
-	// If something panics, it will automatically open a Honeybadger event
+	// If something panics, it will automatically open a Rollbar item
 	// when recovered by this line
 	log := cue.NewLogger("example")
 	defer log.Recover("Recovered panic")
@@ -40,5 +40,5 @@ func Example_errorReporting() {
 }
 
 func PanickingFunc() {
-	panic("This will be reported to Honeybadger")
+	panic("This will be reported to Rollbar")
 }

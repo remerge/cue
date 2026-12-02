@@ -20,29 +20,7 @@
 
 /*
 Package hosted implements event collection for hosted third-party services.
-Collectors are provided for Honeybadger, Loggly, Opbeat, Rollbar, and Sentry.
-Additional collectors will be added upon request.
-
-Inclusion Criteria
-
-The following criteria are used to evaluate third-party services:
-
-1. Does the service provide a perpetual free tier?  This is a must-have
-requirement.
-
-2. Does the service offer transport security?  This is a must-have
-requirement.
-
-3. Is the service a good fit for collecting cue events?  Logging and error
-reporting services are a great fit. E-mail and messaging services, on the
-other hand, are intentionally omitted.
-
-4. Does the service provide a sane API/integration mechanism?  Firing JSON
-HTTP posts is simple, whereas implementing proprietary transport mechanisms
-is a pain.
-
-If a third-party service meets the above criteria and isn't supported, feel
-free to open a feature request.
+A collector is provided for Rollbar.
 
 Frame Collection
 

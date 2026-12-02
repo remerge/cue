@@ -22,7 +22,7 @@
 Package cue implements contextual logging with "batteries included".  It has
 thorough test coverage and supports logging to stdout/stderr, file, syslog,
 and network sockets, as well as hosted third-party logging and error/reporting
-services such as Honeybadger, Loggly, Opbeat, Rollbar, and Sentry.
+services such as Rollbar.
 
 Cue uses atomic operations to compare logging calls to registered collector
 thresholds.  This ensures no-op calls are performed quickly and without lock
@@ -73,9 +73,8 @@ values in-line:
 		return log.Errorf(err, "Failed to create %q", filename)
 	}
 
-Cue provides Collector implementations for popular error reporting services
-such as Honeybadger, Rollbar, Sentry, and Opbeat.  If one of these collector
-implementations were registered, the above code would automatically open a new
+Cue provides a Collector implementation for the Rollbar error reporting
+service.  If it were registered, the above code would automatically open a new
 error report, complete with stack trace and context information from the logger
 instance.  See the cue/hosted package for details.
 
