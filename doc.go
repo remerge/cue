@@ -36,7 +36,7 @@ collector thresholds may be set to the DEBUG level for a short period of time
 and then restored to their original levels shortly thereafter.  See the SetLevel
 function for details.
 
-Basics
+# Basics
 
 Logging instances are created via the NewLogger function.  A simple convention
 is to initialize an unexported package logger:
@@ -61,7 +61,7 @@ Depending on the collector and log format, output would look something like:
 
 	<DATE> INFO Something else requested user=<user> authorized=<authorized>
 
-Error Logging and Recovery
+# Error Logging and Recovery
 
 Cue simplifies error reporting by logging the given error and message, and then
 returning the same error value.  Hence you can return the log.Error/log.Errorf
@@ -92,7 +92,7 @@ If a panic is triggered via a cue logger instance's Panic or Panicf methods,
 Recover recovers from the panic but only emits the single event from the
 Panic/Panicf method.
 
-Event Collection
+# Event Collection
 
 Cue decouples event generation from event collection.  Library and framework
 authors may generate log events without concern for the details of collection.
@@ -154,7 +154,7 @@ os/signals package docs for details.
 		RunTheProgram()
 	}
 
-Stack Frame Collection
+# Stack Frame Collection
 
 By default, cue collects a single stack frame for any event that matches a
 registered collector.  This ensures collectors may log the file name, package,

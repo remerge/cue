@@ -46,14 +46,14 @@ type EventTransformer func(event *cue.Event) *cue.Event
 //
 // Hence the following is correct:
 //
-//		pipe := NewPipeline().FilterContext(...)
-//		filtered := p.Attach(...)
+//	pipe := NewPipeline().FilterContext(...)
+//	filtered := p.Attach(...)
 //
 // Whereas the following is incorrect and does nothing:
 //
-//		pipe := NewPipeline()
-//		pipe.FilterContext(...)  // Wrong: the returned *Pipeline is ignored
-//		filtered := p.Attach(...)
+//	pipe := NewPipeline()
+//	pipe.FilterContext(...)  // Wrong: the returned *Pipeline is ignored
+//	filtered := p.Attach(...)
 //
 // Since pipeline objects are immutable, they may be attached to multiple
 // collectors, and may be attached at multiple points during their build

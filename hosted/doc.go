@@ -22,14 +22,14 @@
 Package hosted implements event collection for hosted third-party services.
 A collector is provided for Rollbar.
 
-Frame Collection
+# Frame Collection
 
 By default, cue collects a single stack frame for all logged events.
 Increasing the number of frames collected for ERROR and FATAL events is a
 good idea when using error reporting services.  See the cue.SetFrames docs for
 details.
 
-Nil Instances
+# Nil Instances
 
 Collector implementations emit a WARN log event and return a nil collector
 instance if required parameters are missing.  The cue.Collect and

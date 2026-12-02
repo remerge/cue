@@ -1,0 +1,22 @@
+---
+# Changes here will be overwritten by Copier
+_commit: v2.111.0
+_src_path: gh:remerge/template
+excluded_files: []
+go_checks_with: {}
+is_golang_library: true
+project_id: cue
+project_license: private
+project_name: cue
+project_owner: core
+project_type: default
+use_ansible: false
+use_consul: false
+use_dm: false
+use_golang: true
+use_haproxy: false
+use_nodejs: false
+use_nomad: false
+use_python: false
+use_ruby: false
+use_terraform: false
